@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company facts | Belyfted</title>
+  <meta name="description" content="An up-to-date fact sheet covering Belyfted's products, services, regulation, partnerships, technology and history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=Roboto:wght@400;500&amp;display=swap">
+  <style>
+    :root {
+      --navy: #0b1a33;
+      --brand: #042656;
+      --text: #3f4753;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --link: #1a56db;
+      --footer: #020f22;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: #fff; color: var(--text); font: 400 17px/28px Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+    h1, h2, h3, h4, strong { color: var(--navy); font-weight: 600; }
+    a { color: inherit; }
+    svg { display: block; flex: none; }
+    :focus-visible { outline: 3px solid #f39c12; outline-offset: 3px; border-radius: 4px; }
+    .mobile, .mobile-inline { display: none; }
+
+    /* Header */
+    .site-header { display: flex; justify-content: space-between; align-items: center; max-width: 1440px; height: 88px; margin: 0 auto; padding: 0 65px 0 64px; }
+    .brand { display: flex; align-items: center; gap: 6px; color: var(--brand); font-size: 18px; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
+    .brand svg { width: 29px; height: 36px; }
+    .contact { display: grid; place-items: center; width: 148px; height: 50px; border: 1px solid #525252; border-radius: 25px; color: #000; font: 400 16px/1 Roboto, Inter, sans-serif; text-decoration: none; transition: background .15s, color .15s; }
+    .contact:hover { background: var(--brand); color: #fff; }
+
+    /* Content */
+    main { max-width: 872px; margin: 0 auto; padding: 0 20px 72px; }
+    .intro { padding-top: 82px; text-align: center; }
+    h1 { font-size: 48px; line-height: 60px; letter-spacing: -0.028em; }
+    .intro p { max-width: 640px; margin: 18px auto 0; color: var(--muted); font-size: 20px; line-height: 32px; }
+    .note { color: var(--muted); font-size: 16px; line-height: 24px; }
+    .updated { margin: 56px 0; }
+
+    section { padding: 20px 0 56px; border-top: 1px solid var(--line); }
+    section h2 { font-size: 30px; line-height: 40px; scroll-margin-top: 20px; }
+    section h3 { font-size: 20px; line-height: 30px; }
+    section h4, .faq h3 { font-size: 18px; line-height: 27px; }
+    section > * + * { margin-top: 32px; }
+    section > h3 + *, section > .fact + .fact { margin-top: 14px; }
+    section > h3 + * { margin-top: 16px; }
+    section > h3 + .product, .product + .product { margin-top: 25px; }
+    .faq + .faq { margin-top: 33.25px; }
+    .product p, .faq p { margin-top: 7px; }
+    .product h4 + p, .faq h3 + p { margin-top: 8px; }
+    main section a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    main section a:hover { text-decoration-thickness: 2px; }
+    main section a.tel { color: inherit; text-decoration: none; }
+
+    section ul { list-style: none; }
+    section li { position: relative; padding-left: 25.5px; }
+    section li + li { margin-top: 10px; }
+    section li::before { content: ""; position: absolute; left: 10px; top: 12px; width: 5px; height: 5px; border-radius: 50%; background: var(--navy); }
+    section .plain li::before { background: var(--text); }
+
+    table { width: 100%; table-layout: fixed; border: 1px solid var(--line); border-radius: 8px; border-spacing: 0; overflow: hidden; font-size: 15px; line-height: 24px; text-align: left; }
+    th, td { padding: 12.5px 16px; font-weight: 400; }
+    th:nth-child(-n+2), td:nth-child(2) { width: 44.7%; }
+    thead th { padding: 10.5px 16px; background: #f7f8fa; color: var(--muted); font-weight: 600; }
+    tbody th { color: var(--navy); }
+    tbody th, tbody td { border-top: 1px solid var(--line); }
+
+    /* Footer */
+    .site-footer { background: var(--footer); color: #d3d3d3; font-size: 15px; line-height: 19px; letter-spacing: -0.03em; }
+    .footer-inner { max-width: 1440px; margin: 0 auto; padding: 79px 80px 80px; }
+    .footer-top { display: flex; justify-content: space-between; }
+    .footer-brand { display: flex; align-items: center; gap: 6px; margin: 14px 0 9px; color: #fff; font-size: 18px; line-height: 22px; font-weight: 700; text-decoration: none; }
+    .footer-brand svg { width: 16px; height: 20px; }
+    .downloads p { margin-bottom: 13px; color: #fff; }
+    .downloads > div { display: flex; gap: 18px; }
+    .store { display: flex; align-items: center; gap: 6px; width: 150px; height: 44px; padding-left: 8px; border: 1px solid #21272f; border-radius: 6px; background: #010811; color: #fff; font-size: 12px; line-height: 15px; font-weight: 500; text-decoration: none; }
+    .store:hover { border-color: #6b7280; }
+    .store small { display: block; font-size: 9.4px; line-height: 11px; }
+    .store svg { width: 28px; }
+
+    .hero { position: relative; display: grid; place-items: center; height: 276px; margin: 66px 0; }
+    .slogan { position: relative; top: -16px; background: linear-gradient(#fbd24d, #d87706); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 128px; line-height: 154px; font-weight: 900; letter-spacing: -0.035em; text-align: center; white-space: nowrap; }
+    .glass { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 276px; height: 276px; border: 8px solid rgba(190, 205, 225, .6); border-top-color: rgba(225, 235, 248, .7); border-radius: 64px; background: rgba(24, 66, 110, .45); background-clip: padding-box; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); box-shadow: inset 0 0 14px rgba(255, 255, 255, .14); }
+    .glass svg { width: 100%; height: 100%; }
+
+    .legal { padding: 32px 40px 0; border-top: 1px solid var(--brand); }
+    .legal p + p { margin-top: 19px; }
+    .menus { display: grid; grid-template-columns: 1fr 1fr 1fr 264px; margin-top: 89px; padding: 0 0 0 64px; font-family: Roboto, Inter, sans-serif; font-size: 16px; letter-spacing: 0; line-height: 24px; }
+    .menus h2 { margin-bottom: 24px; color: #fff; font-size: 16px; line-height: 24px; font-weight: 500; }
+    .menus ul { list-style: none; }
+    .menus li + li { margin-top: 16px; }
+    .menus a { color: #f39c12; text-decoration: none; }
+    .menus a:hover { text-decoration: underline; }
+    .bottom { display: flex; align-items: center; margin-top: 49px; padding-top: 32px; border-top: 1px solid #343f4e; }
+    .cookies { margin-left: 25px; text-underline-offset: 3px; }
+    .socials { display: flex; gap: 12px; margin-left: auto; }
+    .socials a:hover { opacity: .7; }
+
+    @media (max-width: 1100px) {
+      .site-header { padding: 0 24px; }
+      .footer-inner { padding-left: 32px; padding-right: 32px; }
+      .menus { grid-template-columns: repeat(4, 1fr); gap: 24px; padding-left: 0; }
+      .slogan { font-size: min(128px, 14vw); }
+      .legal { padding-left: 0; padding-right: 0; }
+    }
+
+    @media (max-width: 767px) {
+      .desktop, .menus li.desktop { display: none; }
+      .mobile { display: block; }
+      .mobile-inline { display: inline; }
+
+      body { font-size: 15px; line-height: 24px; }
+      .site-header { height: 72px; padding: 0 20px; }
+      .contact { width: 130px; height: 40px; border-color: var(--navy); color: var(--navy); font: 500 14px/1 Inter, sans-serif; }
+
+      main { padding-bottom: 28px; }
+      .intro { padding-top: 26px; }
+      h1 { font-size: 34px; line-height: 44px; }
+      .intro p { margin-top: 10px; font-size: 16px; line-height: 25px; }
+      .note { font-size: 14px; line-height: 20px; }
+      .updated { margin: 32px 0 36px; }
+
+      section { padding: 21px 0 36px; }
+      section h2 { font-size: 24px; line-height: 32px; }
+      section h3 { font-size: 18px; line-height: 27px; }
+      section h4, .faq h3 { font-size: 16px; line-height: 24px; }
+      section > h3 + * { margin-top: 14px; }
+      section > h3 + .product, .product + .product { margin-top: 24px; }
+      section li { padding-left: 22.5px; }
+      section li::before { left: 9px; top: 10px; }
+
+      table { font-size: 14px; line-height: 20px; }
+      th, td { padding: 14px 4px 14px 12px; }
+      thead th { padding: 12px; }
+      th:nth-child(-n+2), td:nth-child(2) { width: 40%; }
+      tbody td, tbody th { overflow-wrap: break-word; }
+
+      .footer-inner { padding: 80px 24px 52px; }
+      .footer-top { display: block; }
+      .downloads { margin-top: 24px; }
+      .downloads p { margin-bottom: 12px; }
+      .store { flex: 1; width: auto; }
+      .hero { height: 148px; margin: 50px 0 50px; }
+      .slogan { top: 0; font-size: min(15.4vw, 100px); line-height: 74px; font-weight: 700; letter-spacing: -0.06em; }
+      .glass { width: 143px; height: 143px; border-width: 4px; border-radius: 33px; }
+      .menus { display: block; margin: 0; }
+      .menus div + div { margin-top: 32px; }
+      .menus a { color: #fabe24; }
+      .bottom { display: block; margin-top: 49px; padding-top: 24px; }
+      .cookies { display: inline-block; margin: 24px 0 23px; }
+      .socials { margin: 0; }
+    }
+
+    @media (max-width: 359px) {
+      .store { padding-left: 4px; gap: 3px; }
+      .slogan { letter-spacing: -0.07em; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="https://belyfted.com/"><svg width="26" height="32" aria-hidden="true" viewBox="0 0 26 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 5.52909V0H16.3831C21.1259 0.455767 28.4887 4.3704 21.9212 13.9768C15.3067 11.7317 2.57067 7.29229 0 5.52909ZM0 9.77709V11.5458C0.741178 12.1637 11.8596 13.9124 17.4236 14.7231C12.283 13.3476 1.96487 10.5966 1.81708 10.5966C1.04271 10.3713 0.448832 10.0919 0 9.77709ZM0 12.0492V32H16.3831C26.893 31.4628 27.5112 21.1799 24.2655 19.4149C23.5074 19.014 22.9045 18.641 22.43 18.2923L14.6532 22.9761C13.1017 23.7832 10.1283 22.2731 8.83531 21.4172C10.965 21.8548 18.2592 19.127 21.7022 17.6835C21.6995 17.6808 21.6967 17.6782 21.6942 17.6755L12.1599 20.1334C7.50106 21.4345 4.49203 18.5097 3.52136 16.8153C4.29831 17.664 14.8643 17.127 20.1939 16.7406L5.60323 15.5484C1.50782 15.5484 0.210476 13.4656 0 12.0492ZM3.47929 16.7406C3.49283 16.7652 3.50685 16.7902 3.52136 16.8153C3.49944 16.7914 3.48542 16.7666 3.47929 16.7406Z" fill="#042656"/></svg>Belyfted</a>
+    <a class="contact" href="https://belyfted.com/contact">Contact sales</a>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h1>Company facts</h1>
+      <p>An up-to-date fact sheet covering Belyfted's products, services, regulation, partnerships, technology and history.</p>
+    </div>
+    <p class="note updated">Last updated: <time datetime="2026-12-08">8 December 2026</time></p>
+
+    <div class="sections">
+      <section aria-labelledby="company-overview">
+        <h2 id="company-overview">Company overview</h2>
+        <p>Belyfted is a United Kingdom-based financial technology (fintech) company providing international money transfers and building personal financial products, business payment solutions and Banking-as-a-Service (BaaS) infrastructure.</p>
+        <p>Founded to help diverse United Kingdom communities send money abroad, Belyfted is evolving from a remittance service into a broader financial platform for individuals, businesses and developers.</p>
+        <p class="fact"><strong>Official name:</strong> Belyfted</p>
+        <p class="fact"><strong>Legal entity:</strong> Belyfted Limited</p>
+        <p class="fact"><strong>Founded:</strong> 9 January 2018</p>
+        <p class="fact"><strong>Headquarters:</strong> London, United Kingdom</p>
+        <p class="fact"><strong>Industry:</strong> Financial Technology, International Payments, Remittance, Foreign Exchange (FX), Embedded Finance, Banking-as-a-Service and Payment Infrastructure.</p>
+        <p class="fact"><strong>Website:</strong> <a href="https://belyfted.com/" target="_blank" rel="noopener noreferrer">https://belyfted.com/</a></p>
+        <p class="fact"><strong>Company registration number:</strong> 11139735</p>
+        <p class="fact"><strong>Companies House:</strong> <a href="https://find-and-update.company-information.service.gov.uk/company/11139735" target="_blank" rel="noopener noreferrer">Company register</a></p>
+        <h3>Mission, vision and brand promise</h3>
+        <p class="fact"><strong>Mission:</strong> To make global finance simple, fair and safe.</p>
+        <p class="fact"><strong>Vision:</strong> To build the financial platform for a world without boundaries.</p>
+        <p class="fact"><strong>Brand promise:</strong> Global transactions with peace of mind.</p>
+      </section>
+
+      <section aria-labelledby="company-history-and-milestones">
+        <h2 id="company-history-and-milestones">Company history and milestones</h2>
+        <ul>
+          <li><strong>2018:</strong> Belyfted Limited incorporated in the United Kingdom.</li>
+          <li><strong>2019:</strong> Financial Conduct Authority registration.</li>
+          <li><strong>2020:</strong> Expansion of international payment corridors.</li>
+          <li><strong>2021:</strong> Listed by the Central Bank of Nigeria as an International Money Transfer Operator.</li>
+          <li><strong>2022:</strong> Development of banking and technology partnerships.</li>
+          <li><strong>2024:</strong> <!-- TODO: add award URL --><a href="#company-history-and-milestones">Startup of the Year</a> – Brit FinTech Awards.</li>
+          <li><strong>2025:</strong> <!-- TODO: add award URL --><a href="#company-history-and-milestones">Remittance Innovator MSB of the Year</a> – Brit FinTech Awards (MSB stands for Money Service Business).</li>
+          <li><strong>2026:</strong> Expansion into personal finance, business payment solutions and embedded financial infrastructure.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="founder-and-leadership">
+        <h2 id="founder-and-leadership">Founder and leadership</h2>
+        <p class="fact"><strong>Chief Executive Officer (CEO) and Founder:</strong> Kayode John</p>
+        <p class="fact"><strong>Chief Technology Officer (CTO):</strong> Ernest Obot</p>
+        <p class="fact"><strong>Compliance:</strong> Fahad Islam</p>
+        <p class="fact"><strong>Marketing and Product Artificial Intelligence (AI) Lead:</strong> Sooraj Sujith</p>
+        <p class="fact"><strong>Human Resources (HR):</strong> Tosin John</p>
+      </section>
+
+      <section aria-labelledby="products-and-solutions">
+        <h2 id="products-and-solutions">Products and solutions</h2>
+        <h3>Personal Banking Solutions</h3>
+        <article class="product">
+          <h4>Multi-Currency Account</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/multi-currency" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/multi-currency</a></p>
+          <p><strong>Description:</strong> Hold, manage and convert multiple currencies within a single account, simplifying international financial management for individuals living, working or travelling across borders.</p>
+          <p><strong>Status:</strong> Coming soon.</p>
+        </article>
+        <article class="product">
+          <h4>Global Money Transfer</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/global-transfer" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/global-transfer</a></p>
+          <p><strong>Description:</strong> Send money from the United Kingdom to supported international destinations through bank account transfers, mobile money and cash pickup, depending on the destination.</p>
+          <p><strong>Status:</strong> Available.</p>
+        </article>
+        <article class="product">
+          <h4>Currency Exchange</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/currency-change" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/currency-change</a></p>
+          <p><strong>Description:</strong> Exchange money between supported currencies with clear exchange rates and transaction costs.</p>
+          <p><strong>Status:</strong> Coming soon.</p>
+        </article>
+        <article class="product">
+          <h4>Belyfted Transfer</h4>
+          <p><strong>Description:</strong> Send and receive money instantly between Belyfted users through secure and convenient wallet-to-wallet transfers.</p>
+          <p><strong>Status:</strong> Coming soon.</p>
+        </article>
+        <article class="product">
+          <h4>UK-to-UK Free Transfers</h4>
+          <p><strong>Description:</strong> Send money to recipients within the United Kingdom without transfer fees, making domestic payments and everyday financial transactions more convenient.</p>
+          <p><strong>Status:</strong> Coming soon.</p>
+        </article>
+        <article class="product">
+          <h4>Inclusive Support</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/inclusive-support" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/inclusive-support</a></p>
+          <p><strong>Description:</strong> Access customer assistance with accounts, payments, verification and transaction enquiries.</p>
+          <p><strong>Availability:</strong> 24 hours a day, seven days a week (24/7).</p>
+        </article>
+        <h3>Business Solutions</h3>
+        <article class="product">
+          <h4>Small and Medium-Sized Enterprise (SME) Electronic Money Accounts</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/sme-accounts" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/sme-accounts</a></p>
+          <p><strong>Description:</strong> Manage operational funds, business expenses and payment transactions through an electronic money account designed for growing businesses.</p>
+        </article>
+        <article class="product">
+          <h4>Virtual Accounts (vIBANs)</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/virtual-accounts" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/virtual-accounts</a></p>
+          <p><strong>Description:</strong> Collect, identify and reconcile incoming payments using virtual accounts and Virtual International Bank Account Numbers (vIBANs).</p>
+          <p><strong>Status:</strong> Coming soon.</p>
+        </article>
+        <article class="product">
+          <h4>Payment Link</h4>
+          <p><strong>Description:</strong> Create and share secure payment links that allow customers to pay online using supported payment methods without requiring a dedicated checkout page.</p>
+        </article>
+        <article class="product">
+          <h4>Bulk &amp; Schedule Transfers</h4>
+          <p><strong>Description:</strong> Send payments to multiple recipients in a single batch or schedule transfers for automatic processing at a specified date and time.</p>
+        </article>
+        <article class="product">
+          <h4>Invoice</h4>
+          <p><strong>Description:</strong> Create and send professional invoices, track payment statuses and receive customer payments through a streamlined invoicing process.</p>
+        </article>
+        <article class="product">
+          <h4>Customer Bank Account</h4>
+          <p><strong>Description:</strong> Provide customers with bank accounts in supported currencies, enabling them to receive, hold and manage funds across multiple currencies, subject to applicable account issuance arrangements.</p>
+        </article>
+        <article class="product">
+          <h4>Business Growth Tools</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/bs-growth" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/bs-growth</a></p>
+          <p><strong>Description:</strong> Access financial and operational management tools designed to support business efficiency, financial organisation and growth.</p>
+        </article>
+        <article class="product">
+          <h4>Developer Platform (BaaS)</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/dev-platform" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/dev-platform</a></p>
+          <p><strong>Description:</strong> Integrate payments, accounts and other financial capabilities into third-party products through Banking-as-a-Service infrastructure and Application Programming Interfaces (APIs).</p>
+        </article>
+        <article class="product">
+          <h4>Accounting Integrations</h4>
+          <p><strong>Product page:</strong> <a href="https://dev.belyfted.com/account-integration" target="_blank" rel="noopener noreferrer">https://dev.belyfted.com/account-integration</a></p>
+          <p><strong>Description:</strong> Connect financial transactions with business accounting systems to simplify record management, reporting and reconciliation.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="customer-benefits">
+        <h2 id="customer-benefits">Customer benefits</h2>
+        <h3>For individuals</h3>
+        <ul>
+          <li><strong>Lower international transfer costs:</strong> Earn Bonus Points on eligible transactions and redeem them against qualifying future transfer fees.</li>
+          <li><strong>Financial transparency:</strong> Know the exchange rate, fees and recipient amount before confirming a transfer.</li>
+          <li><strong>Greater convenience:</strong> Manage international financial commitments through connected payment and account services.</li>
+          <li><strong>Flexible payouts:</strong> Choose delivery methods suited to recipients' needs.</li>
+          <li><strong>Additional savings:</strong> Benefit from qualifying referral rewards and promotional offers.</li>
+        </ul>
+        <h3>For businesses</h3>
+        <ul>
+          <li><strong>Improved cash flow:</strong> Collect customer payments through payment links, invoices and account solutions.</li>
+          <li><strong>Operational efficiency:</strong> Reduce repetitive payment tasks through bulk and scheduled transfers.</li>
+          <li><strong>Simplified reconciliation:</strong> Identify incoming payments and connect transactions with accounting systems.</li>
+          <li><strong>Business scalability:</strong> Access financial infrastructure designed to support growing operations.</li>
+          <li><strong>Reduced development complexity:</strong> Embed financial capabilities without building the entire infrastructure independently.</li>
+        </ul>
+        <p class="note">Benefits relating to upcoming products are intended outcomes. Rewards are subject to eligibility and programme terms.</p>
+      </section>
+
+      <section aria-labelledby="international-payment-corridors">
+        <h2 id="international-payment-corridors">International payment corridors</h2>
+        <p class="fact"><strong>Sending market:</strong> United Kingdom.</p>
+        <p class="fact"><strong>Sending currency:</strong> British Pound Sterling (GBP).</p>
+        <p class="fact"><strong>Listed destination markets:</strong> 11 countries across Africa and Asia.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Country</th><th scope="col">Currency</th><th scope="col">Code</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Bangladesh</th><td>Bangladeshi Taka</td><td>BDT</td></tr>
+            <tr><th scope="row">Benin</th><td>West African CFA Franc</td><td>XOF</td></tr>
+            <tr><th scope="row">Ghana</th><td>Ghanaian Cedi</td><td>GHS</td></tr>
+            <tr><th scope="row">Indonesia</th><td>Indonesian Rupiah</td><td>IDR</td></tr>
+            <tr><th scope="row">Kenya</th><td>Kenyan Shilling</td><td>KES</td></tr>
+            <tr><th scope="row">Nigeria</th><td>Nigerian Naira</td><td>NGN</td></tr>
+            <tr><th scope="row">Philippines</th><td>Philippine Peso</td><td>PHP</td></tr>
+            <tr><th scope="row">Tanzania</th><td>Tanzanian Shilling</td><td>TZS</td></tr>
+            <tr><th scope="row">Thailand</th><td>Thai Baht</td><td>THB</td></tr>
+            <tr><th scope="row">Uganda</th><td>Ugandan Shilling</td><td>UGX</td></tr>
+            <tr><th scope="row">Vietnam</th><td>Vietnamese Dong</td><td>VND</td></tr>
+          </tbody>
+        </table>
+        <p class="fact"><strong>Supported countries:</strong> <a href="https://belyfted.com/#currencies" target="_blank" rel="noopener noreferrer">Country information</a></p>
+        <p class="note">Transfer availability, delivery times and payout methods vary by destination.</p>
+      </section>
+
+      <section aria-labelledby="what-differentiates-belyfted">
+        <h2 id="what-differentiates-belyfted">What differentiates Belyfted?</h2>
+        <p class="fact"><strong>Responsible account management:</strong> Customers are notified of account restrictions or transaction reviews, informed of appropriate next steps where legally permitted and provided access to customer assistance.</p>
+        <p class="fact"><strong>Community-informed financial services:</strong> Products designed around the practical financial needs of diaspora communities and internationally connected customers.</p>
+        <p class="fact"><strong>Versus traditional banks:</strong> A digital-first financial services model specialising in cross-border transactions.</p>
+        <p class="fact"><strong>Versus remittance-only providers:</strong> A broader financial ecosystem encompassing personal finance, business payment solutions and embedded financial infrastructure.</p>
+      </section>
+
+      <section aria-labelledby="global-transactions-with-peace-of-mind">
+        <h2 id="global-transactions-with-peace-of-mind">Global transactions with peace of mind</h2>
+        <p>International transactions represent real responsibilities, from supporting families to meeting business commitments.</p>
+        <p>Belyfted prioritises customer confidence through transparent financial operations, responsible account management and accessible communication, helping customers understand how their money is handled and what to expect.</p>
+      </section>
+
+      <section aria-labelledby="regulation-and-compliance">
+        <h2 id="regulation-and-compliance">Regulation and compliance</h2>
+        <p class="fact"><strong>United Kingdom:</strong> Registered with the Financial Conduct Authority (FCA) under the Payment Services Regulations 2017.</p>
+        <p class="fact"><strong>Small Electronic Money Institution (SEMI):</strong> Registration status subject to confirmation against the Financial Services Register.</p>
+        <p class="fact"><strong>Firm Reference Number (FRN):</strong> 911399</p>
+        <p class="fact"><strong>Financial Conduct Authority register:</strong> <a href="https://register.fca.org.uk/" target="_blank" rel="noopener noreferrer">https://register.fca.org.uk/</a></p>
+        <p class="fact"><strong>His Majesty's Revenue and Customs (HMRC):</strong> Money Service Business registration.</p>
+        <p class="fact"><strong>Nigeria:</strong> Listed by the Central Bank of Nigeria (CBN) as an International Money Transfer Operator (IMTO).</p>
+        <p class="fact"><strong>Central Bank of Nigeria register:</strong> <a href="https://www.cbn.gov.ng/PaymentsSystem/InternationalMoneyTransferOperators.html" target="_blank" rel="noopener noreferrer">International Money Transfer Operators</a></p>
+        <p class="fact"><strong>Compliance framework:</strong> Know Your Customer (KYC), Know Your Business (KYB), Anti-Money Laundering (AML), identity verification, transaction monitoring and financial crime prevention.</p>
+        <p class="fact"><strong>Banking status:</strong> Belyfted is a financial technology and financial services company, not a licensed United Kingdom bank.</p>
+      </section>
+
+      <section aria-labelledby="partnerships-and-integrations">
+        <h2 id="partnerships-and-integrations">Partnerships and integrations</h2>
+        <ul class="plain">
+          <li>Volume Payment</li>
+          <li>Griffin Bank</li>
+          <li>Payaza</li>
+          <li>MoneyMatch</li>
+          <li>Fincra</li>
+          <li>Nigeria Inter-Bank Settlement System (NIBSS)</li>
+          <li>Didit</li>
+          <li>Blizz Finance</li>
+          <li>TrueLayer</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="technology-and-api">
+        <h2 id="technology-and-api">Technology and API</h2>
+        <p class="fact"><strong>Application Programming Interface (API):</strong> Representational State Transfer (RESTful) API with comprehensive documentation: <a href="https://developer.belyfted.com/" target="_blank" rel="noopener noreferrer">https://developer.belyfted.com/</a></p>
+        <p class="fact"><strong>Sandbox:</strong> Free testing environment available without a Non-Disclosure Agreement (NDA). Register at <a href="https://business.belyfted.com/register" target="_blank" rel="noopener noreferrer">https://business.belyfted.com/register</a></p>
+        <p class="fact"><strong>Core banking system:</strong> Proprietary, full-stack banking platform built using Rust for high-performance, secure and scalable financial infrastructure.</p>
+        <p class="fact"><strong>Model Context Protocol (MCP) server:</strong> Launched in December 2026, according to company information. <!-- TODO: point at the MCP repository --><a href="https://github.com/Belyfted-Infrastructure" target="_blank" rel="noopener noreferrer">GitHub repository</a>.</p>
+        <p class="fact"><strong>System status:</strong> <a href="https://developer.belyfted.com/status" target="_blank" rel="noopener noreferrer">https://developer.belyfted.com/status</a></p>
+        <p class="fact"><strong>Platforms:</strong> Web, Apple iOS and Android.</p>
+      </section>
+
+      <section aria-labelledby="frequently-asked-questions">
+        <h2 id="frequently-asked-questions">Frequently asked questions</h2>
+        <div class="faq">
+          <h3>What determines the cost of an international transfer?</h3>
+          <p>Transfer costs depend on the amount, destination, exchange rate and applicable fees. Eligible rewards may reduce transfer fees.</p>
+        </div>
+        <div class="faq">
+          <h3>Why might Belyfted request additional verification?</h3>
+          <p>Verification may be required to confirm customer identity, establish transaction details, prevent financial crime or meet regulatory obligations.</p>
+        </div>
+        <div class="faq">
+          <h3>What can cause a transfer delay?</h3>
+          <p>Additional verification, incorrect recipient information, destination-specific processing or payment network availability.</p>
+        </div>
+        <div class="faq">
+          <h3>How does an electronic money account differ from a traditional bank account?</h3>
+          <p>An electronic money account holds electronic money and supports payments. It is not a bank deposit account, and different regulatory protections may apply.</p>
+        </div>
+        <div class="faq">
+          <h3>What happens if incorrect recipient details are entered?</h3>
+          <p>Contact customer support immediately. Amendments or cancellations depend on the transaction's processing status.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="social-media-handles">
+        <h2 id="social-media-handles">Social media handles</h2>
+        <p class="fact"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/company/belyfted" target="_blank" rel="noopener noreferrer">Belyfted</a></p>
+        <p class="fact"><strong>Facebook:</strong> <a href="https://web.facebook.com/Belyfted" target="_blank" rel="noopener noreferrer">Belyfted</a></p>
+        <p class="fact"><strong>X (formerly Twitter):</strong> <a href="https://x.com/BelyftedFinance" target="_blank" rel="noopener noreferrer">@belyfted</a></p>
+        <p class="fact"><strong>Instagram:</strong> <a href="https://www.instagram.com/belyftedfinance" target="_blank" rel="noopener noreferrer">@belyftedfinance</a></p>
+        <p class="fact"><strong>Medium:</strong> <a href="https://medium.com/@belyftedfinance" target="_blank" rel="noopener noreferrer">@belyftedfinance</a></p>
+      </section>
+
+      <section aria-labelledby="key-resources-and-contact-information">
+        <h2 id="key-resources-and-contact-information">Key resources and contact information</h2>
+        <p class="fact"><strong>Official website:</strong> <a href="https://belyfted.com/" target="_blank" rel="noopener noreferrer">https://belyfted.com/</a></p>
+        <p class="fact"><strong>Business platform:</strong> <a href="https://business.belyfted.com/" target="_blank" rel="noopener noreferrer">https://business.belyfted.com/</a></p>
+        <p class="fact"><strong>API documentation:</strong> <a href="https://developer.belyfted.com/" target="_blank" rel="noopener noreferrer">https://developer.belyfted.com/</a></p>
+        <p class="fact"><strong>Sandbox registration:</strong> <a href="https://business.belyfted.com/register" target="_blank" rel="noopener noreferrer">https://business.belyfted.com/register</a></p>
+        <p class="fact"><strong>System status:</strong> <a href="https://developer.belyfted.com/status" target="_blank" rel="noopener noreferrer">https://developer.belyfted.com/status</a></p>
+        <p class="fact"><strong>Help centre:</strong> <a href="https://support.belyfted.com/" target="_blank" rel="noopener noreferrer">https://support.belyfted.com/</a></p>
+        <p class="fact"><strong>Customer support:</strong> <a href="mailto:support@belyfted.com">support@belyfted.com</a></p>
+        <p class="fact"><strong>Telephone:</strong> <a class="tel" href="tel:+442081270308">+44 20 8127 0308</a></p>
+        <p class="fact"><strong>General and business enquiries:</strong> <a href="https://belyfted.com/contact" target="_blank" rel="noopener noreferrer">https://belyfted.com/contact</a></p>
+        <p class="fact"><strong>Android application:</strong> <a href="https://play.google.com/store/apps/details?id=com.belyfted" target="_blank" rel="noopener noreferrer">Google Play</a></p>
+        <p class="fact"><strong>Apple iOS application:</strong> <a href="https://apps.apple.com/ng/app/belyfted-pay-and-send/id1611496688" target="_blank" rel="noopener noreferrer">App Store</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="desktop">
+          <a class="footer-brand" href="https://belyfted.com/"><svg width="26" height="32" aria-hidden="true" viewBox="0 0 26 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M0 5.52909V0H16.3831C21.1259 0.455767 28.4887 4.3704 21.9212 13.9768C15.3067 11.7317 2.57067 7.29229 0 5.52909ZM0 9.77709V11.5458C0.741178 12.1637 11.8596 13.9124 17.4236 14.7231C12.283 13.3476 1.96487 10.5966 1.81708 10.5966C1.04271 10.3713 0.448832 10.0919 0 9.77709ZM0 12.0492V32H16.3831C26.893 31.4628 27.5112 21.1799 24.2655 19.4149C23.5074 19.014 22.9045 18.641 22.43 18.2923L14.6532 22.9761C13.1017 23.7832 10.1283 22.2731 8.83531 21.4172C10.965 21.8548 18.2592 19.127 21.7022 17.6835C21.6995 17.6808 21.6967 17.6782 21.6942 17.6755L12.1599 20.1334C7.50106 21.4345 4.49203 18.5097 3.52136 16.8153C4.29831 17.664 14.8643 17.127 20.1939 16.7406L5.60323 15.5484C1.50782 15.5484 0.210476 13.4656 0 12.0492ZM3.47929 16.7406C3.49283 16.7652 3.50685 16.7902 3.52136 16.8153C3.49944 16.7914 3.48542 16.7666 3.47929 16.7406Z" fill="#F39C12"/></svg>Belyfted</a>
+          <p>Payments that keeps up</p>
+        </div>
+        <p class="mobile">Belyfted is a UK-regulated financial platform. We provide modern, borderless banking for individuals and the secure infrastructure (Banking-as-a-Service) for businesses to build their own financial products.</p>
+        <div class="downloads">
+          <p>Download App</p>
+          <div>
+            <a class="store" href="https://apps.apple.com/ng/app/belyfted-pay-and-send/id1611496688" target="_blank" rel="noopener noreferrer"><svg width="28" height="28" aria-hidden="true" viewBox="0 0 28.2857 28.2857" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M20.0943 23.9012C18.9393 25.0208 17.6782 24.844 16.4643 24.3136C15.1797 23.7715 14.0011 23.7479 12.6457 24.3136C10.9486 25.0444 10.0529 24.8322 9.03931 23.9012C3.28788 17.9729 4.13646 8.94508 10.6657 8.61508C12.2568 8.69758 13.3647 9.48722 14.2957 9.55793C15.6865 9.27508 17.0182 8.46186 18.5032 8.56794C20.2829 8.70936 21.6265 9.41651 22.5104 10.6894C18.8332 12.8933 19.7054 17.7372 23.0761 19.0926C22.4043 20.8604 21.5322 22.6165 20.0825 23.9129L20.0943 23.9012ZM14.1779 8.54436C14.0011 5.91615 16.1343 3.74758 18.5857 3.53544C18.9275 6.57615 15.8279 8.83901 14.1779 8.54436Z" fill="white"/></g></svg><span><small>Download on the</small>App Store</span></a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.belyfted" target="_blank" rel="noopener noreferrer"><svg width="23" height="25" aria-hidden="true" viewBox="0 0 23.1734 25.1427" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M10.8843 12.5754L16.4375 7.18733L4.3434 0.400926C3.88903 0.138858 3.3703 0.000365388 2.84171 0C2.2041 0.00177292 1.58472 0.206494 1.07859 0.582746C0.572467 0.958998 0.207572 1.48599 0.0398996 2.08286V2.08286L10.8843 12.5754Z" fill="#34A853"/><path d="M0.071583 2.09396C0.0182849 2.32493 -0.00541051 2.56141 0.00103418 2.79802V22.3554C0.00279314 22.5998 0.0366615 22.8429 0.101819 23.079L11.1881 12.3225L0.071583 2.09396Z" fill="#4285F4"/><path d="M21.6566 10.1324L16.436 7.1988L10.5703 12.2739L16.4561 17.9945L21.6465 15.0609C22.1079 14.8211 22.4936 14.4644 22.7625 14.0287C23.0314 13.593 23.1734 13.0947 23.1734 12.5869C23.1734 12.079 23.0314 11.5807 22.7625 11.145C22.4936 10.7093 22.1079 10.3526 21.6465 10.1128L21.6566 10.1324Z" fill="#FBBC04"/><path d="M10.8011 12.009L0.0675223 23.0589C0.184778 23.4768 0.399481 23.863 0.695046 24.1877C0.99061 24.5123 1.35913 24.7666 1.77213 24.9311C2.18513 25.0955 2.63157 25.1657 3.07695 25.1361C3.52234 25.1065 3.95475 24.9779 4.34079 24.7604V24.7604L16.4349 17.9935L10.8011 12.009Z" fill="#EA4335"/></g></svg><span><small>Download on the</small>Google Play</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero">
+        <p class="slogan desktop">LOADS&nbsp;&nbsp;&thinsp;FAST<br>PAY &amp; SEND</p>
+        <p class="slogan mobile">SEND FAST.<br>SAVE MORE.</p>
+        <div class="glass"><svg width="260" height="260" aria-hidden="true" viewBox="8 8 260 260" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M77 88.5215V62.3947H153.875C176.129 64.5484 210.678 83.0463 179.861 128.44C148.824 117.831 89.0624 96.8532 77 88.5215ZM77 108.595V116.953C80.4778 119.872 132.649 128.135 158.757 131.966C134.636 125.467 86.2198 112.467 85.5263 112.467C81.8927 111.402 79.1061 110.083 77 108.595ZM77 119.331V213.605H153.875C203.19 211.067 206.091 162.477 190.861 154.137C187.304 152.242 184.475 150.479 182.249 148.832L145.757 170.965C138.477 174.778 124.525 167.643 118.458 163.598C128.451 165.666 162.678 152.776 178.833 145.955C178.821 145.942 178.808 145.93 178.796 145.917L134.058 157.532C112.197 163.68 98.078 149.859 93.5233 141.853C97.169 145.863 146.748 143.326 171.756 141.499L103.292 135.866C84.0751 135.866 77.9876 126.024 77 119.331ZM93.3259 141.499C93.3894 141.616 93.4552 141.734 93.5233 141.853C93.4205 141.74 93.3547 141.623 93.3259 141.499Z" fill="url(#footerHeroIconGradient)" fill-opacity="0.95"/><defs><linearGradient id="footerHeroIconGradient" x1="77" y1="62.3947" x2="199.781" y2="212.968" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#E5E5E5"/></linearGradient></defs></svg></div>
+      </div>
+
+      <div class="legal desktop">
+        <p>© Belyfted 2026</p>
+        <p>Belyfted Limited (trading as Belyfted) is a company incorporated in England and Wales under Company Number 11139735, with its registered office at 44 Whalebone Lane South, Dagenham, RM8 1BB, United Kingdom.</p>
+        <p>Belyfted Limited is registered with the Central Bank of Nigeria (CBN) as an International Money Transfer Operator (IMTO) for applicable international money transfer services.</p>
+        <p>In the United Kingdom, Belyfted Limited is registered with the Financial Conduct Authority (FCA) under the Payment Services Regulations 2017 (PSRs), FRN 911399, in respect of its regulated payment services.</p>
+        <p>Belyfted Limited is also subject to applicable anti-money laundering and counter-terrorist financing requirements and is registered/supervised by HM Revenue &amp; Customs (HMRC) as a Money Service Business (MSB), where applicable.</p>
+        <p>Belyfted provides payment and money transfer services subject to applicable regulatory requirements, customer eligibility, transaction limits, compliance checks and applicable terms and conditions.</p>
+        <p>Regulatory registration or supervision does not constitute an endorsement or recommendation of Belyfted Limited by any regulator. Customers should review the applicable terms, fees, exchange rates, transaction information and regulatory disclosures before using our services.</p>
+        <p>© Belyfted Limited. All rights reserved.</p>
+      </div>
+
+      <nav class="menus" aria-label="Footer">
+        <div>
+          <h2>Personal Banking Solutions</h2>
+          <ul>
+            <li><a href="https://belyfted.com/multi-currency">Multi-Currency Account</a></li>
+            <li><a href="https://belyfted.com/global-transfer">Global Money Transfer</a></li>
+            <li><a href="https://belyfted.com/currency-change">Currency Exchange</a></li>
+            <li><a href="https://belyfted.com/inclusive-support">Inclusive Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Business <span class="mobile-inline">&amp; BaaS </span>Solutions</h2>
+          <ul>
+            <li><a href="https://belyfted.com/sme-accounts">SME E-money Accounts</a></li>
+            <li><a href="https://belyfted.com/virtual-accounts">Virtual Accounts (vIBANs)</a></li>
+            <li><a href="https://belyfted.com/bs-growth">Business Growth Tools</a></li>
+            <li><a href="https://belyfted.com/dev-platform">Developer Platform (BaaS)</a></li>
+            <li><a href="https://belyfted.com/account-integration">Accounting Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Company</h2>
+          <ul>
+            <li><a href="https://belyfted.com/pages/about-us">About</a></li>
+            <li><a href="https://belyfted.com/blogs">Blog</a></li>
+            <li><a href="https://belyfted.com/careers">Career</a></li>
+            <li><a href="https://belyfted.com/help/contact">Contact Us</a></li>
+            <li class="desktop"><a href="https://belyfted.com/pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legals</h2>
+          <ul>
+            <li><a href="https://belyfted.com/legal/privacy-and-data-protection">Privacy &amp; Data Protection</a></li>
+            <li><a href="https://belyfted.com/legal/terms-and-legal">Terms &amp; Legal</a></li>
+            <li><a href="https://belyfted.com/legal/fees-and-pricing">Fees &amp; Pricing</a></li>
+            <li><a href="https://belyfted.com/legal/security-and-fraud-prevention">Security &amp; Fraud Prevention</a></li>
+            <li><a href="https://belyfted.com/legal/compliance-and-governance">Compliance &amp; Governance</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="bottom">
+        <p>© 2026 Belyfted. All rights reserved.</p>
+        <a class="cookies" href="https://belyfted.com/cookie-policy">Cookie settings</a>
+        <div class="socials">
+          <a href="https://web.facebook.com/Belyfted" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M22 12.3038C22 6.74719 17.5229 2.24268 12 2.24268C6.47715 2.24268 2 6.74719 2 12.3038C2 17.3255 5.65684 21.4879 10.4375 22.2427V15.2121H7.89844V12.3038H10.4375V10.0872C10.4375 7.56564 11.9305 6.1728 14.2146 6.1728C15.3088 6.1728 16.4531 6.36931 16.4531 6.36931V8.84529H15.1922C13.95 8.84529 13.5625 9.6209 13.5625 10.4166V12.3038H16.3359L15.8926 15.2121H13.5625V22.2427C18.3432 21.4879 22 17.3257 22 12.3038Z" fill="#D3D3D3"/></g></svg></a>
+          <a href="https://www.instagram.com/belyfted/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M16 3.24268H8C5.23858 3.24268 3 5.48126 3 8.24268V16.2427C3 19.0041 5.23858 21.2427 8 21.2427H16C18.7614 21.2427 21 19.0041 21 16.2427V8.24268C21 5.48126 18.7614 3.24268 16 3.24268ZM19.25 16.2427C19.2445 18.0353 17.7926 19.4872 16 19.4927H8C6.20735 19.4872 4.75549 18.0353 4.75 16.2427V8.24268C4.75549 6.45003 6.20735 4.99817 8 4.99268H16C17.7926 4.99817 19.2445 6.45003 19.25 8.24268V16.2427ZM16.75 8.49268C17.3023 8.49268 17.75 8.04496 17.75 7.49268C17.75 6.9404 17.3023 6.49268 16.75 6.49268C16.1977 6.49268 15.75 6.9404 15.75 7.49268C15.75 8.04496 16.1977 8.49268 16.75 8.49268ZM12 7.74268C9.51472 7.74268 7.5 9.7574 7.5 12.2427C7.5 14.728 9.51472 16.7427 12 16.7427C14.4853 16.7427 16.5 14.728 16.5 12.2427C16.5027 11.0484 16.0294 9.90225 15.1849 9.05776C14.3404 8.21327 13.1943 7.74002 12 7.74268ZM9.25 12.2427C9.25 13.7615 10.4812 14.9927 12 14.9927C13.5188 14.9927 14.75 13.7615 14.75 12.2427C14.75 10.7239 13.5188 9.49268 12 9.49268C10.4812 9.49268 9.25 10.7239 9.25 12.2427Z" fill="#D3D3D3"/></g></svg></a>
+          <a href="https://x.com/BelyftedFinance" target="_blank" rel="noopener noreferrer" aria-label="X"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M17.1761 4.24268H19.9362L13.9061 11.0201L21 20.2427H15.4456L11.0951 14.6493L6.11723 20.2427H3.35544L9.80517 12.9935L3 4.24268H8.69545L12.6279 9.3553L17.1761 4.24268ZM16.2073 18.6181H17.7368L7.86441 5.78196H6.2232L16.2073 18.6181Z" fill="#D3D3D3"/></g></svg></a>
+          <a href="https://www.linkedin.com/company/belyfted" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path fill-rule="evenodd" clip-rule="evenodd" d="M4.5 3.24268C3.67157 3.24268 3 3.91425 3 4.74268V19.7427C3 20.5711 3.67157 21.2427 4.5 21.2427H19.5C20.3284 21.2427 21 20.5711 21 19.7427V4.74268C21 3.91425 20.3284 3.24268 19.5 3.24268H4.5ZM8.52076 7.2454C8.52639 8.20165 7.81061 8.79087 6.96123 8.78665C6.16107 8.78243 5.46357 8.1454 5.46779 7.24681C5.47201 6.40165 6.13998 5.72243 7.00764 5.74212C7.88795 5.76181 8.52639 6.40728 8.52076 7.2454ZM12.2797 10.0044H9.75971H9.7583V18.5643H12.4217V18.3646C12.4217 17.9847 12.4214 17.6047 12.4211 17.2246C12.4203 16.2108 12.4194 15.1959 12.4246 14.1824C12.426 13.9363 12.4372 13.6804 12.5005 13.4455C12.7381 12.568 13.5271 12.0013 14.4074 12.1406C14.9727 12.2291 15.3467 12.5568 15.5042 13.0898C15.6013 13.423 15.6449 13.7816 15.6491 14.129C15.6605 15.1766 15.6589 16.2242 15.6573 17.2719C15.6567 17.6417 15.6561 18.0117 15.6561 18.3815V18.5629H18.328V18.3576C18.328 17.9056 18.3278 17.4537 18.3275 17.0018C18.327 15.8723 18.3264 14.7428 18.3294 13.6129C18.3308 13.1024 18.276 12.599 18.1508 12.1054C17.9638 11.3713 17.5771 10.7638 16.9485 10.3251C16.5027 10.0129 16.0133 9.81178 15.4663 9.78928C15.404 9.78669 15.3412 9.7833 15.2781 9.77989C14.9984 9.76477 14.7141 9.74941 14.4467 9.80334C13.6817 9.95662 13.0096 10.3068 12.5019 10.9241C12.4429 10.9949 12.3852 11.0668 12.2991 11.1741L12.2797 11.1984V10.0044ZM5.68164 18.5671H8.33242V10.01H5.68164V18.5671Z" fill="#D3D3D3"/></g></svg></a>
+          <a href="https://www.youtube.com/channel/UCBRTmjFPUKKV9SvGBRXzfAw" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg width="24" height="24" aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g><path d="M21.593 7.203C21.4791 6.7804 21.2565 6.395 20.9474 6.08517C20.6382 5.77533 20.2533 5.55186 19.831 5.437C18.265 5.007 12 5 12 5C12 5 5.736 4.993 4.169 5.404C3.74693 5.52415 3.36282 5.75078 3.05357 6.06213C2.74431 6.37349 2.52029 6.75912 2.403 7.182C1.99 8.748 1.986 11.996 1.986 11.996C1.986 11.996 1.982 15.26 2.392 16.81C2.622 17.667 3.297 18.344 4.155 18.575C5.737 19.005 11.985 19.012 11.985 19.012C11.985 19.012 18.25 19.019 19.816 18.609C20.2385 18.4943 20.6237 18.2714 20.9337 17.9622C21.2436 17.653 21.4674 17.2682 21.583 16.846C21.997 15.281 22 12.034 22 12.034C22 12.034 22.02 8.769 21.593 7.203ZM9.996 15.005L10.001 9.005L15.208 12.01L9.996 15.005Z" fill="#D3D3D3"/></g></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
